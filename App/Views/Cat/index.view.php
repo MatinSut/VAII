@@ -8,11 +8,11 @@
     <p class="adoption-intro">Profily mačiek v databáze môžete pridať, upraviť alebo odstrániť.</p>
     <p><a class="adopt-link" href="<?= $link->url('cat.create') ?>">Pridať mačku</a></p>
 
-    <?php if ($cats === []): ?>
+    <?php if ($cats === []) : ?>
         <p>Zatiaľ nie sú pridané žiadne mačky.</p>
     <?php endif; ?>
 
-    <?php foreach ($cats as $cat): ?>
+    <?php foreach ($cats as $cat) : ?>
         <?php
         $catCardReverse = false;
         $showCatImage = false;

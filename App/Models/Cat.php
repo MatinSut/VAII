@@ -11,7 +11,15 @@ class Cat extends Model
         'adoption_status' => 'adoptionStatus',
         'age_unit' => 'ageUnit',
     ];
-    protected static ?array $fillable = ['name', 'age', 'ageUnit', 'personality', 'description', 'adoptionStatus', 'image'];
+    protected static ?array $fillable = [
+        'name',
+        'age',
+        'ageUnit',
+        'personality',
+        'description',
+        'adoptionStatus',
+        'image',
+    ];
 
     public int|string|null $id = null;
     public ?string $name = null;
