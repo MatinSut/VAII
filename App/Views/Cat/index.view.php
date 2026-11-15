@@ -17,6 +17,8 @@
         $catCardReverse = false;
         $showCatImage = false;
         $showManagementActions = true;
+        $showAdoptionLink = false;
+        $showCatExperiences = false;
         require dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'snippets' . DIRECTORY_SEPARATOR . 'post.snippet.view.php';
         ?>
     <?php endforeach; ?>

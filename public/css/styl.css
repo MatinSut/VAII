@@ -197,15 +197,39 @@ nav .nav-button:hover {
 }
 
 .cat-card {
-    display: grid;
-    grid-template-columns: 300px minmax(0, 1fr);
-    align-items: center;
-    gap: 24px;
+    display: block;
     padding: 14px 4px;
     border-bottom: 1px solid var(--rust);
 }
 
-.cat-card-reverse {
+.cat-experiences h3 {
+    margin-bottom: 8px;
+}
+
+.cat-comments {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 20px;
+}
+
+.cat-comment-list,
+.cat-comments > form {
+    min-width: 0;
+}
+
+.cat-comment-list .experience-entry {
+    margin-bottom: 12px;
+}
+
+.cat-profile {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+}
+
+.cat-card-reverse .cat-profile {
     grid-template-columns: minmax(0, 1fr) 300px;
 }
 
@@ -220,8 +244,27 @@ nav .nav-button:hover {
     text-align: right;
 }
 
+.cat-card-no-image .cat-profile,
+.cat-card-no-image.cat-card-reverse .cat-profile {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.cat-card-no-image .cat-info {
+    padding-inline: 0;
+}
+
+.cat-card-no-image.cat-card-reverse .cat-info {
+    grid-column: 1;
+    grid-row: auto;
+    text-align: left;
+}
+
 .cat-card-reverse .cat-info p {
     margin-left: auto;
+}
+
+.cat-card-no-image.cat-card-reverse .cat-info p {
+    margin-left: 0;
 }
 
 .cat-image {
@@ -229,8 +272,70 @@ nav .nav-button:hover {
     min-height: 190px;
 }
 
+img.cat-image {
+    height: 220px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
 .cat-info {
     padding-inline: 12px;
+}
+
+.cat-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.cat-actions form {
+    margin: 0;
+}
+
+.cat-edit-link,
+.cat-delete-button {
+    display: inline-block;
+    padding: 6px 10px;
+    border: 1px solid var(--rust);
+    border-radius: 4px;
+    background: var(--cream);
+    color: var(--rust);
+    font: inherit;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.cat-edit-link:hover,
+.cat-delete-button:hover {
+    background: var(--beige);
+    text-decoration: underline;
+}
+
+.cat-delete-button {
+    cursor: pointer;
+}
+
+.experience-actions {
+    margin: 0;
+}
+
+.experience-delete-button {
+    display: inline-block;
+    padding: 4px 8px;
+    border: 1px solid var(--rust);
+    border-radius: 4px;
+    background: var(--cream);
+    color: var(--rust);
+    font: inherit;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.experience-delete-button:hover {
+    background: var(--beige);
+    text-decoration: underline;
 }
 
 .age-fields {
@@ -327,10 +432,15 @@ nav .nav-button:hover {
         min-height: 220px;
     }
 
-    .cat-card,
-    .cat-card-reverse {
+    .cat-profile,
+    .cat-card-reverse .cat-profile {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         gap: 16px;
+    }
+
+    .cat-card-no-image .cat-profile,
+    .cat-card-no-image.cat-card-reverse .cat-profile {
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .cat-image {
@@ -394,16 +504,17 @@ nav .nav-button:hover {
 
     .cat-card,
     .cat-card-reverse {
-        grid-template-columns: 1fr;
-        gap: 10px;
         padding-block: 16px;
     }
 
-    .cat-card-reverse .cat-image,
-    .cat-card-reverse .cat-info {
-        grid-column: 1;
-        grid-row: auto;
-        text-align: left;
+    .cat-profile,
+    .cat-card-reverse .cat-profile {
+        grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+        gap: 10px;
+    }
+
+    .cat-comments {
+        gap: 10px;
     }
 
     .cat-image {

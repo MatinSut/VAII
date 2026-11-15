@@ -19,10 +19,11 @@ class CatController extends BaseController
     {
         $cat = new Cat();
         if ($request->isPost()) {
-            if (!$this->setCatFromRequest($cat, $request)) {
+            $error = $this->setCatFromRequest($cat, $request);
+            if ($error !== null) {
                 return $this->html([
                     'cat' => $cat,
-                    'error' => 'Vek musí byť celé nezáporné číslo.',
+                    'error' => $error,
                 ], 'add');
             }
 
@@ -41,10 +42,11 @@ class CatController extends BaseController
         }
 
         if ($request->isPost()) {
-            if (!$this->setCatFromRequest($cat, $request)) {
+            $error = $this->setCatFromRequest($cat, $request);
+            if ($error !== null) {
                 return $this->html([
                     'cat' => $cat,
-                    'error' => 'Vek musí byť celé nezáporné číslo.',
+                    'error' => $error,
                 ], 'form');
             }
 
@@ -85,7 +87,7 @@ class CatController extends BaseController
         return $validatedId;
     }
 
-    private function setCatFromRequest(Cat $cat, Request $request): bool
+    private function setCatFromRequest(Cat $cat, Request $request): ?string
     {
         $age = $request->value('age');
         $ageUnit = $request->value('ageUnit');
@@ -94,7 +96,7 @@ class CatController extends BaseController
         $cat->ageUnit = is_string($ageUnit) ? $ageUnit : null;
 
         if (!is_string($age) || !ctype_digit($age) || !in_array($ageUnit, ['mesiace', 'roky'], true)) {
-            return false;
+            return 'Vek musí byť celé nezáporné číslo.';
         }
 
         $age = ltrim($age, '0');
@@ -103,10 +105,44 @@ class CatController extends BaseController
             'options' => ['min_range' => 0, 'max_range' => 2147483647],
         ]);
         if ($validatedAge === false) {
-            return false;
+            return 'Vek musí byť celé nezáporné číslo.';
         }
 
         $cat->age = (string)$validatedAge;
-        return true;
+
+        $image = $request->file('image');
+        if ($image === null || $image->getError() === UPLOAD_ERR_NO_FILE) {
+            return null;
+        }
+        if (!$image->isOk()) {
+            return 'Obrázok sa nepodarilo nahrať.';
+        }
+        if ($image->getSize() > 5 * 1024 * 1024) {
+            return 'Obrázok môže mať najviac 5 MB.';
+        }
+
+        $mimeType = (new \finfo(FILEINFO_MIME_TYPE))->file($image->getFileTempPath());
+        $extensions = [
+            'image/jpeg' => 'jpg',
+            'image/png' => 'png',
+            'image/webp' => 'webp',
+        ];
+        if (!is_string($mimeType) || !isset($extensions[$mimeType])) {
+            return 'Vyberte obrázok vo formáte JPG, PNG alebo WebP.';
+        }
+
+        $directory = dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . 'public' . DIRECTORY_SEPARATOR
+            . 'uploads' . DIRECTORY_SEPARATOR . 'cats';
+        if (!is_dir($directory) && !mkdir($directory, 0775, true) && !is_dir($directory)) {
+            return 'Priečinok na obrázky sa nepodarilo vytvoriť.';
+        }
+
+        $fileName = bin2hex(random_bytes(16)) . '.' . $extensions[$mimeType];
+        if (!$image->store($directory . DIRECTORY_SEPARATOR . $fileName)) {
+            return 'Obrázok sa nepodarilo uložiť.';
+        }
+
+        $cat->image = 'uploads/cats/' . $fileName;
+        return null;
     }
 }

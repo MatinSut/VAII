@@ -5,7 +5,8 @@ CREATE TABLE cats (
     age_unit VARCHAR(10) NOT NULL DEFAULT 'roky',
     personality VARCHAR(255) NOT NULL,
     description TEXT NOT NULL,
-    adoption_status VARCHAR(30) NOT NULL DEFAULT 'Dostupná'
+    adoption_status VARCHAR(30) NOT NULL DEFAULT 'Dostupná',
+    image VARCHAR(255) NULL
 );
 
 INSERT INTO `cats` (`name`, `age`, `age_unit`, `personality`, `description`, `adoption_status`) VALUES

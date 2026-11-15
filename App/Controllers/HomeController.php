@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Models\Cat;
+use App\Models\Experience;
 use Framework\Core\BaseController;
 use Framework\Http\Request;
 use Framework\Http\Responses\Response;
@@ -44,6 +45,15 @@ class HomeController extends BaseController
 
     public function adoption(Request $request): Response
     {
-        return $this->html(['cats' => Cat::getAll(null, [], '`id` ASC')]);
+        $cats = Cat::getAll(null, [], '`id` ASC');
+        $experiencesByCat = [];
+        foreach ($cats as $cat) {
+            $experiencesByCat[$cat->id] = Experience::getAll('`cat_id` = ?', [$cat->id]);
+        }
+
+        return $this->html([
+            'cats' => $cats,
+            'experiencesByCat' => $experiencesByCat,
+        ]);
     }
 }

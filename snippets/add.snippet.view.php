@@ -8,7 +8,7 @@ $statuses = ['Dostupná', 'Rezervovaná', 'Adoptovaná'];
     <h1 class="page-title"><?= isset($cat->id) ? 'Úprava profilu mačky' : 'Pridanie mačky' ?></h1>
     <article class="cat-card">
         <div class="cat-info">
-            <form method="post" action="<?= isset($cat->id) ? $link->url('cat.edit', ['id' => $cat->id]) : $link->url('cat.create') ?>">
+            <form method="post" enctype="multipart/form-data" action="<?= isset($cat->id) ? $link->url('cat.edit', ['id' => $cat->id]) : $link->url('cat.create') ?>">
                 <?php if (isset($error)): ?>
                     <p role="alert"><?= e($error) ?></p>
                 <?php endif; ?>
@@ -36,6 +36,13 @@ $statuses = ['Dostupná', 'Rezervovaná', 'Adoptovaná'];
                 <p>
                     <label for="description">Opis</label><br>
                     <textarea id="description" name="description" rows="5" required><?= e($cat->description) ?></textarea>
+                </p>
+                <?php if ($cat->image !== null): ?>
+                    <p><img src="<?= $link->asset($cat->image) ?>" alt="Fotografia mačky <?= e($cat->name) ?>" width="200"></p>
+                <?php endif; ?>
+                <p>
+                    <label for="image">Fotografia mačky (JPG, PNG alebo WebP, max. 5 MB)</label><br>
+                    <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp">
                 </p>
                 <p>
                     <label for="adoptionStatus">Stav adopcie</label><br>

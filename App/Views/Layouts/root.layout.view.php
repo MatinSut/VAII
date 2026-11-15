@@ -10,7 +10,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="<?= ($_GET['a'] ?? 'index') === 'adoption' ? 'Zoznámte sa s mačkami z Mačkafé, ktoré hľadajú nový domov.' : 'Mačkafé – vychutnajte si kávu v milej mačacej spoločnosti.' ?>">
     <title>Mačkafé</title>
-    <link rel="stylesheet" href="<?= $link->asset('css/styl.css') ?>">
+    <link rel="stylesheet" href="<?= $link->asset('css/styl.css') ?>?v=7">
 </head>
 <body>
 <header class="site-header">
