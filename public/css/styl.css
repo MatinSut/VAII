@@ -196,6 +196,86 @@ nav .nav-button:hover {
     font-size: 14px;
 }
 
+.cat-finder {
+    margin-block: 20px;
+    padding: 16px;
+    border: 1px solid var(--rust);
+    border-radius: 8px;
+    background: var(--cream);
+}
+
+.cat-finder h2 {
+    margin: 0 0 10px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    font-weight: 400;
+}
+
+.cat-finder-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+}
+
+.cat-finder-fields p {
+    margin: 0;
+}
+
+.cat-finder-fields input,
+.cat-finder-fields select {
+    width: 100%;
+    min-height: 36px;
+    padding: 6px 8px;
+    border: 1px solid #8a7b70;
+    border-radius: 4px;
+    background: white;
+    color: var(--brown);
+    font: inherit;
+}
+
+.cat-finder-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.cat-finder-actions button,
+.cat-favorite-button {
+    padding: 7px 10px;
+    border: 1px solid var(--rust);
+    border-radius: 4px;
+    background: var(--cream);
+    color: var(--rust);
+    font: inherit;
+    cursor: pointer;
+}
+
+.cat-finder-actions button:hover,
+.cat-favorite-button:hover {
+    background: var(--beige);
+}
+
+.cat-favorite-button.is-active,
+.cat-finder-actions [data-cat-favorites].is-active {
+    background: var(--rust);
+    color: var(--beige);
+}
+
+.cat-finder-count {
+    margin: 10px 0 0;
+    font-size: 14px;
+}
+
+.cat-finder-empty {
+    padding-block: 20px;
+    text-align: center;
+}
+
+.cat-favorite-button {
+    margin-bottom: 10px;
+}
+
 .cat-card {
     display: block;
     padding: 14px 4px;
@@ -320,7 +400,8 @@ img.cat-image {
     margin: 0;
 }
 
-.experience-delete-button {
+.experience-delete-button,
+.experience-add-button {
     display: inline-block;
     padding: 4px 8px;
     border: 1px solid var(--rust);
@@ -333,9 +414,14 @@ img.cat-image {
     cursor: pointer;
 }
 
-.experience-delete-button:hover {
+.experience-delete-button:hover,
+.experience-add-button:hover {
     background: var(--beige);
     text-decoration: underline;
+}
+
+.experience-add-button {
+    cursor: pointer;
 }
 
 .age-fields {
@@ -536,4 +622,8 @@ img.cat-image {
         width: 100%;
         justify-content: space-between;
     }
+}
+
+[hidden] {
+    display: none;
 }

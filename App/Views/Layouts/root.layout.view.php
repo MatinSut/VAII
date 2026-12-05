@@ -9,6 +9,10 @@ $isHomePage = $currentAction === '' || $currentAction === 'index';
 $description = $currentAction === 'adoption'
     ? 'Zoznámte sa s mačkami z Mačkafé, ktoré hľadajú nový domov.'
     : 'Mačkafé – vychutnajte si kávu v milej mačacej spoločnosti.';
+$stylePath = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'public' . DIRECTORY_SEPARATOR
+    . 'css' . DIRECTORY_SEPARATOR . 'styl.css';
+$scriptPath = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'public' . DIRECTORY_SEPARATOR
+    . 'js' . DIRECTORY_SEPARATOR . 'script.js';
 ?>
 <!DOCTYPE html>
 <html lang="sk">
@@ -17,7 +21,8 @@ $description = $currentAction === 'adoption'
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="<?= $description ?>">
     <title>Mačkafé</title>
-    <link rel="stylesheet" href="<?= $link->asset('css/styl.css') ?>?v=7">
+    <link rel="stylesheet" href="<?= $link->asset('css/styl.css') ?>?v=<?= filemtime($stylePath) ?>">
+    <script src="<?= $link->asset('js/script.js') ?>?v=<?= filemtime($scriptPath) ?>" defer></script>
 </head>
 <body>
 <header class="site-header">

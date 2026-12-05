@@ -9,13 +9,18 @@
 /** @var bool $showCatExperiences */
 /** @var array<int, \App\Models\Experience[]> $experiencesByCat */
 ?>
-<article class="cat-card<?= $catCardReverse ? ' cat-card-reverse' : '' ?><?= !$showCatImage || $cat->image === null || $cat->image === '' ? ' cat-card-no-image' : '' ?>">
+<article class="cat-card<?= $showAdoptionLink ? ' adoption-card' : '' ?><?= $catCardReverse ? ' cat-card-reverse' : '' ?><?= !$showCatImage || $cat->image === null || $cat->image === '' ? ' cat-card-no-image' : '' ?>"
+    <?= $showAdoptionLink ? 'data-cat-id="' . e($cat->id) . '" data-age-months="' . e((string)((int)$cat->age * ($cat->ageUnit === 'roky' ? 12 : 1))) . '" data-adoption-status="' . e($cat->adoptionStatus) . '"' : '' ?>>
     <div class="cat-profile">
         <?php if ($showCatImage && $cat->image !== null && $cat->image !== ''): ?>
             <img class="cat-image" src="<?= $link->asset($cat->image) ?>" alt="Fotografia mačky <?= e($cat->name) ?>">
         <?php endif; ?>
         <div class="cat-info">
             <h2><?= e($cat->name) ?></h2>
+            <?php if ($showAdoptionLink): ?>
+                <button class="cat-favorite-button" type="button" id="cat-favorite-<?= e($cat->id) ?>"
+                        data-cat-id="<?= e($cat->id) ?>">Pridať medzi obľúbené</button>
+            <?php endif; ?>
             <?php if ($showManagementActions): ?>
                 <div class="cat-actions">
                     <a class="cat-edit-link" href="<?= $link->url('cat.edit', ['id' => $cat->id]) ?>">Upraviť</a>
@@ -58,7 +63,7 @@
                     <input type="hidden" name="catId" value="<?= e($cat->id) ?>">
                     <p><label for="comment-<?= e($cat->id) ?>">Komentár</label><br>
                         <textarea id="comment-<?= e($cat->id) ?>" name="comment" rows="3" required></textarea></p>
-                    <button type="submit">Pridať komentár</button>
+                    <button class="experience-add-button" type="submit">Pridať komentár</button>
                 </form>
             </div>
         </section>
