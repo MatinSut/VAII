@@ -56,6 +56,23 @@ class AppUser
         return $this->identity?->getName();
     }
 
+    public function getRole(): ?string
+    {
+        if ($this->identity === null) {
+            return null;
+        }
+        if (method_exists($this->identity, 'getRole')) {
+            return $this->identity->getRole();
+        }
+        return null;
+    }
+
+    public function hasRole(string ...$roles): bool
+    {
+        $role = $this->getRole();
+        return $role !== null && in_array($role, $roles, true);
+    }
+
     /**
      * Magic method to forward calls to the identity object if it exists.
      *

@@ -10,6 +10,11 @@ use Framework\Http\Responses\Response;
 
 class CatController extends BaseController
 {
+    public function authorize(Request $request, string $action): bool
+    {
+        return $this->user->hasRole('admin');
+    }
+
     public function index(Request $request): Response
     {
         return $this->html(['cats' => Cat::getAll(null, [], '`id` ASC')]);

@@ -2,6 +2,7 @@
 
 /** @var string $contentHTML */
 /** @var \Framework\Support\LinkGenerator $link */
+/** @var \Framework\Auth\AppUser $user */
 $homeUrl = $link->url('home.index');
 $currentAction = $_GET['a'] ?? '';
 $currentController = $_GET['c'] ?? '';
@@ -36,11 +37,18 @@ $scriptPath = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'public' . DIRECTORY_S
                 <li><a href="<?= $homeUrl ?>#gallery">Galéria</a></li>
                 <li><a href="<?= $link->url('home.adoption') ?>"
                     <?= $currentAction === 'adoption' ? 'aria-current="page"' : '' ?>>Adopcie</a></li>
-                <li><a href="<?= $link->url('cat.index') ?>"
-                    <?= $currentController === 'cat' ? 'aria-current="page"' : '' ?>>Správa mačiek</a></li>
+                <?php if ($user->hasRole('admin')): ?>
+                    <li><a href="<?= $link->url('cat.index') ?>"
+                        <?= $currentController === 'cat' ? 'aria-current="page"' : '' ?>>Správa mačiek</a></li>
+                <?php endif; ?>
                 <li><a href="<?= $homeUrl ?>#contact">Kontakt</a></li>
-                <li><a href="<?= $link->url('auth.login') ?>">Prihlásiť</a></li>
-                <li><a class="nav-button" href="<?= $link->url('auth.login') ?>">Registrácia</a></li>
+                <?php if ($user->isLoggedIn()): ?>
+                    <li><span><?= e($user->getName() ?? '') ?></span></li>
+                    <li><a class="nav-button" href="<?= $link->url('auth.logout') ?>">Odhlásiť</a></li>
+                <?php else: ?>
+                    <li><a href="<?= $link->url('auth.login') ?>">Prihlásiť</a></li>
+                    <li><a class="nav-button" href="<?= $link->url('auth.register') ?>">Registrácia</a></li>
+                <?php endif; ?>
             </ul>
         </nav>
     </div>

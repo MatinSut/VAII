@@ -4,6 +4,15 @@ Martin Šutek
 
 5ZYI36
 
+## Testovacie používateľské účty
+
+| Rola | Prihlasovacie meno | Heslo |
+|---|---|---|
+| Správca | `admin` | `admin123` |
+| Registrovaný používateľ | `user` | `user123` |
+
+Pri prvej inicializácii Docker načíta SQL súbory z `docker/sql/` v poradí `cats.sql`, `experience.sql`, `users.sql`. Obsahujú vzorové dáta aj testovacie účty. Import nahrádza príslušné tabuľky, preto ho v existujúcej databáze spúšťajte iba po zálohe.
+
 ## Stručný opis projektu
 Mačkafe je webová aplikácia pre novootvorenú mačaciu kaviareň. Jej cieľom je predstaviť kaviareň, zverejniť praktické informácie o jej službách a návštevníkom umožniť prezrieť si galériu a mačky, ktoré hľadajú nový domov. Aplikácia je určená záujemcom o návštevu kaviarne, milovníkom mačiek aj ľuďom, ktorí zvažujú adopciu.
 
