@@ -92,7 +92,8 @@ class AuthController extends BaseController
             } elseif ($name === '' || $username === '' || $email === '' || $password === '') {
                 $message = 'Vyplňte všetky polia.';
             } elseif (!preg_match('/^[A-Za-z0-9_.-]{3,50}$/', $username)) {
-                $message = 'Prihlasovacie meno musí mať 3-50 znakov a môže obsahovať iba písmená, číslice, bodku, pomlčku alebo podčiarkovník.';
+                $message = 'Prihlasovacie meno musí mať 3-50 znakov a môže obsahovať iba písmená, číslice, '
+                    . 'bodku, pomlčku alebo podčiarkovník.';
             } elseif (mb_strlen($name) > 100 || strlen($email) > 255) {
                 $message = 'Meno môže mať najviac 100 znakov a e-mail najviac 255 znakov.';
             } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {

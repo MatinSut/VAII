@@ -60,7 +60,9 @@
         ?>
     <?php endforeach; ?>
     <?php if ($cats !== []) : ?>
-            <p class="cat-finder-empty" id="cat-finder-empty" hidden>Nenašli sa žiadne mačky podľa zadaných kritérií.</p>
+            <p class="cat-finder-empty" id="cat-finder-empty" hidden>
+                Nenašli sa žiadne mačky podľa zadaných kritérií.
+            </p>
         </div>
     <?php endif; ?>
 </main>

@@ -19,8 +19,8 @@ $view->setLayout('auth');
                     <form class="form-signin" method="post" action="<?= $link->url("auth.login") ?>">
                         <div class="form-label-group mb-3">
                             <label for="username" class="form-label">Prihlasovacie meno</label>
-                            <input name="username" type="text" id="username" class="form-control" placeholder="Prihlasovacie meno"
-                                   required autofocus>
+                            <input name="username" type="text" id="username" class="form-control"
+                                   placeholder="Prihlasovacie meno" required autofocus>
                         </div>
 
                         <div class="form-label-group mb-3">

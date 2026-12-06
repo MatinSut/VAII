@@ -13,7 +13,7 @@ $view->setLayout('auth');
             <div class="card card-signin my-5">
                 <div class="card-body">
                     <h1 class="card-title text-center h4">Registrácia</h1>
-                    <?php if ($message !== null): ?>
+                    <?php if ($message !== null) : ?>
                         <div class="text-center text-danger mb-3"><?= e($message) ?></div>
                     <?php endif; ?>
                     <form method="post" action="<?= $link->url('auth.register') ?>">
